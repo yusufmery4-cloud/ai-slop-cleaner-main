@@ -1,3 +1,5 @@
+<img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/15e9a1dc-2879-4b68-a47d-5ccfa6f9d91c" />
+<img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/04cc5fe6-a6b2-44ff-bb3e-9ae853806f7c" />
 # ai-slop-cleaner-main
 Lightweight, 100% self-hosted Python/FastAPI engine to strip AI filler text ("AI Slop") and cut RAG token costs by up to 59%.
 # AI Slop Cleaner Enterprise API
