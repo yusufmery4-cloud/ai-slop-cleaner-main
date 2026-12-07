@@ -1,3 +1,23 @@
+## ⚡ Try the Free Open-Source Lite Version (Zero Dependencies)
+
+Want to test basic heuristic filtering locally before deploying the full Enterprise API? Run our standalone open-source Lite script right now:
+
+```bash
+python slop_cleaner_lite.py
+```
+
+### Lite vs. Enterprise API Comparison
+
+| Feature | Open-Source Lite (`slop_cleaner_lite.py`) | Enterprise API ($49 On-Premise) |
+| :--- | :---: | :---: |
+| **Heuristic & Cliché Filter** | Basic (12 patterns) | Full Multilingual Engine (EN/TR) |
+| **Perplexity (PPL) Scoring** | ❌ | ✅ (`Qwen2.5-7B` / Custom LLM) |
+| **Goh-Barabási Burstiness** | ❌ | ✅ Sliding-Window Variance |
+| **LRU Perplexity Cache** | ❌ | ✅ High-Throughput / Zero-Latency |
+| **ROI & USD Token Analytics** | ❌ | ✅ Real-Time Savings Telemetry |
+| **Production Docker + FastAPI** | ❌ | ✅ Ready for RAG & Fine-Tuning |
+
+
 # AI Slop Cleaner Enterprise API
 
 **A lightweight, 100% self-hosted Python/FastAPI engine designed to strip repetitive LLM filler ("AI Slop") from scraped datasets and slash RAG token costs.**
