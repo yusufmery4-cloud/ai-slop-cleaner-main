@@ -37,7 +37,7 @@ While the free **Lite** script catches obvious surface clichés, production RAG 
 | **Production Docker + FastAPI** | ❌ | ✅ Ready for RAG & Fine-Tuning |
 | **License & Access Control** | Open-Source (MIT) | ✅ Gumroad License Key Auth |
 
-👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($49) on Gumroad](BURAYA_GUMROAD_LINKINI_YAPISTIR)**
+👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($49) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner))**
 
 ---
 
@@ -94,7 +94,5 @@ curl -X POST http://localhost:8000/v1/clean-data \
 ### `GET /v1/usage`
 Returns real-time usage telemetry, cache hit ratio, saved tokens, and estimated USD savings per API key.
 
-
-👉 **[Download AI Slop Cleaner Enterprise API on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner)**
 <img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/00882f79-018a-436a-bc8f-8e1d318a975b" />
 
