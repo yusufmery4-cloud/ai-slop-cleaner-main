@@ -1,62 +1,99 @@
-## ⚡ Try the Free Open-Source Lite Version (Zero Dependencies)
+# AI Slop Cleaner — Self-Hosted RAG & LLM Dataset Engine
 
-Want to test basic heuristic filtering locally before deploying the full Enterprise API? Run our standalone open-source Lite script right now:
+High-speed, **On-Premise / Self-Hosted** engine designed to purge low-quality, repetitive, and AI-generated filler text (**AI Slop**) from LLM training datasets (Fine-Tuning / Pre-Training) and RAG knowledge bases — with **zero data leaving your server**.
+
+Includes built-in **ROI & Token Savings Analytics**, **LRU Perplexity Caching**, and **Gumroad License Key Verification**.
+
+---
+
+## ⚡ Quick Test: Free Open-Source Lite Version
+
+Want to test heuristic AI slop filtering on your own data before deploying the full Enterprise API? Run our zero-dependency open-source script (`slop_cleaner_lite.py`) right now:
 
 ```bash
+# 1. Clean your own .txt dataset file (outputs cleaned_dataset.txt)
+python slop_cleaner_lite.py dataset.txt
+
+# 2. Test directly on a custom text string
+python slop_cleaner_lite.py "In today's fast-paced digital landscape, AI plays a pivotal role. Valve #4 was replaced at 08:45."
+
+# 3. Run the built-in sample demo
 python slop_cleaner_lite.py
 ```
 
-### Lite vs. Enterprise API Comparison
+---
+
+## 🚀 Lite vs. Enterprise API Comparison
+
+While the free **Lite** script catches obvious surface clichés, production RAG pipelines and LLM pre-training datasets require mathematical perplexity and variance scoring to avoid false positives.
 
 | Feature | Open-Source Lite (`slop_cleaner_lite.py`) | Enterprise API ($49 On-Premise) |
 | :--- | :---: | :---: |
 | **Heuristic & Cliché Filter** | Basic (12 patterns) | Full Multilingual Engine (EN/TR) |
 | **Perplexity (PPL) Scoring** | ❌ | ✅ (`Qwen2.5-7B` / Custom LLM) |
 | **Goh-Barabási Burstiness** | ❌ | ✅ Sliding-Window Variance |
-| **LRU Perplexity Cache** | ❌ | ✅ High-Throughput / Zero-Latency |
+| **LRU Perplexity Cache** | ❌ | ✅ High-Throughput / Low-Latency |
 | **ROI & USD Token Analytics** | ❌ | ✅ Real-Time Savings Telemetry |
 | **Production Docker + FastAPI** | ❌ | ✅ Ready for RAG & Fine-Tuning |
+| **License & Access Control** | Open-Source (MIT) | ✅ Gumroad License Key Auth |
 
-
-# AI Slop Cleaner Enterprise API
-
-**A lightweight, 100% self-hosted Python/FastAPI engine designed to strip repetitive LLM filler ("AI Slop") from scraped datasets and slash RAG token costs.**
-
-[![Deploy with Docker](https://shields.io)](https://gumroad.com)
-[![Python 3.12+](https://shields.io)](https://gumroad.com)
-[![Privacy](https://shields.io)](https://gumroad.com)
+👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($49) on Gumroad](BURAYA_GUMROAD_LINKINI_YAPISTIR)**
 
 ---
 
-### Why Use AI Slop Cleaner?
-Modern web scraping and RAG ingestion pipelines are flooded with low-signal AI-generated filler (*"In today's fast-paced digital landscape..."*, *"It is important to note..."*, *"game-changer"*). Indexing this noise bloats vector databases, degrades semantic search accuracy, and wastes LLM context tokens.
+## Enterprise 3-Layer Hybrid Detection Architecture
 
-**AI Slop Cleaner** runs entirely on your own infrastructure—**zero data ever leaves your server.**
-
-### Core Architecture
-* **3-Layer Hybrid Detection:** Combines **Perplexity** scoring (via any OpenAI-compatible/Together endpoint), **Goh-Barabási Burstiness** variance analysis across sliding sentence windows, and a zero-latency offline **Multilingual Heuristic Engine (EN/TR)**.
-* **Built-in ROI & Token Analytics:** Real-time `/v1/usage` endpoint calculates exact tokens saved, cache hit ratios, and estimated USD savings per request.
-* **60-Second Docker Deployment:** Drop directly into existing LangChain, LlamaIndex, or custom Python ingestion pipelines.
+1. **Perplexity (PPL):** Computes token-level negative log-likelihood via external OpenAI-compatible inference endpoints (`Qwen/Qwen2.5-7B-Instruct` or custom models) to detect high-predictability AI phrasing.
+2. **Burstiness:** Uses a sliding-window Goh-Barabási coefficient $B = \frac{\sigma - \mu}{\sigma + \mu}$ to measure natural sentence-length variance found in human writing.
+3. **Heuristic & Cliché Engine:** Detects multilingual (EN/TR) AI transition clichés and repetitive sentence starters with zero external latency.
 
 ---
 
-### Real Benchmark Example
+## Enterprise Quick Start (Docker Compose)
 
-**Input Document:**
-> *"In todays fast-paced digital landscape, artificial intelligence plays a pivotal role in transforming modern businesses. It is important to note that this paradigm shift is a game-changer. At 09:15 AM, turbine pressure dropped from 4.8 bar to 3.1 bar due to a cracked valve."*
+1. Copy the example environment file and add your Gumroad license & API keys:
+   ```bash
+   cp .env.example .env
+   ```
 
-**Cleaned Output:**
-> *"At 09:15 AM, turbine pressure dropped from 4.8 bar to 3.1 bar due to a cracked valve."*
+2. Build and launch the container:
+   ```bash
+   docker compose up -d --build
+   ```
 
-**Telemetry Result:**
-* **AI Probability Score:** `0.8624` (`ai_dominant`)
-* **Token Reduction:** `66 → 27 tokens` (**59% token savings**)
-* **Factual Data Preserved:** `100%`
+3. Verify service health:
+   ```bash
+   curl http://localhost:8000/readyz
+   ```
 
 ---
 
-### Get the Production Bundle
-The compiled, ready-to-deploy production Docker & FastAPI package (including single-server commercial license and lifetime updates) is available here:
+## Enterprise API Endpoints
+
+### `POST /v1/clean-data`
+Cleans documents using `balanced`, `strict`, or `flag_only` modes and returns exact token and USD cost savings.
+
+```bash
+curl -X POST http://localhost:8000/v1/clean-data \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: change-me-master-key-1" \
+  -d '{
+    "documents": [
+      {
+        "id": "doc-101",
+        "text": "In todays fast-paced digital landscape, AI plays a pivotal role. Yesterday at 08:45, the field engineer replaced valve #4."
+      }
+    ],
+    "options": {
+      "cleaning_mode": "balanced",
+      "include_sentence_details": true
+    }
+  }'
+```
+
+### `GET /v1/usage`
+Returns real-time usage telemetry, cache hit ratio, saved tokens, and estimated USD savings per API key.
+
 
 👉 **[Download AI Slop Cleaner Enterprise API on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner)**
 <img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/00882f79-018a-436a-bc8f-8e1d318a975b" />
