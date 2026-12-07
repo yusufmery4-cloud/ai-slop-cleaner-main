@@ -37,7 +37,7 @@ While the free **Lite** script catches obvious surface clichés, production RAG 
 | **Production Docker + FastAPI** | ❌ | ✅ Ready for RAG & Fine-Tuning |
 | **License & Access Control** | Open-Source (MIT) | ✅ Gumroad License Key Auth |
 
-👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($49) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner))**
+👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($39) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner))**
 
 ---
 
