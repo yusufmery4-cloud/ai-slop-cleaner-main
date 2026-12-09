@@ -27,7 +27,7 @@ python slop_cleaner_lite.py
 
 While the free **Lite** script catches obvious surface clichés, production RAG pipelines and LLM pre-training datasets require mathematical perplexity and variance scoring to avoid false positives.
 
-| Feature | Open-Source Lite (`slop_cleaner_lite.py`) | Enterprise API ($49 On-Premise) |
+| Feature | Open-Source Lite (`slop_cleaner_lite.py`) | Enterprise API ($39 On-Premise) |
 | :--- | :---: | :---: |
 | **Heuristic & Cliché Filter** | Basic (12 patterns) | Full Multilingual Engine (EN/TR) |
 | **Perplexity (PPL) Scoring** | ❌ | ✅ (`Qwen2.5-7B` / Custom LLM) |
@@ -37,14 +37,19 @@ While the free **Lite** script catches obvious surface clichés, production RAG 
 | **Production Docker + FastAPI** | ❌ | ✅ Ready for RAG & Fine-Tuning |
 | **License & Access Control** | Open-Source (MIT) | ✅ Gumroad License Key Auth |
 
-👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($39) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner))**
+👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($39) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner)**
 
 ---
-### Optional Module: Cliché Wrapper Trimmer (`wrapper_trimmer.py`)
-Want to keep factual sentences intact while only stripping boilerplate AI introductions (e.g., *"It is important to note that the API limit is 100 requests"* → *"The API limit is 100 requests"*)? Use the optional zero-dependency trimmer:
+
+### Optional Module: Cliché Wrapper Trimmer with Hedge Guard (`wrapper_trimmer.py`)
+Want to keep factual sentences intact while only stripping boilerplate AI introductions (e.g., *"It is important to note that the API limit is 100 requests"* → *"The API limit is 100 requests"*)—while automatically protecting epistemic hedges (`may`, `might`, `likely`, `reportedly`, `in some cases`)? Run `wrapper_trimmer.py` first, then pass the output to `slop_cleaner_lite.py`:
 
 ```bash
-python wrapper_trimmer.py input_dataset.txt -o trimmed_dataset.txt
+# Step 1: Trim safe cliché wrappers while preserving hedged statements (Hedges Lost: 0)
+python wrapper_trimmer.py input_dataset.txt -o trimmed.txt
+
+# Step 2: Strip remaining pure AI slop sentences (outputs cleaned_trimmed.txt)
+python slop_cleaner_lite.py trimmed.txt
 ```
 
 ### False-Positive & Fact Retention Benchmarks
@@ -53,7 +58,9 @@ Tested against pre-2022 human-written technical prose (zero AI slop) alongside n
 | Benchmark Suite | Token / Word Reduction | False Positives / Fact Loss |
 | :--- | :---: | :---: |
 | **Pre-2022 Clean Technical Prose** *(zero AI filler baseline)* | 0.0% *(preserved intact)* | **0 / 10 dropped (0% false positives)** |
-| **Mixed Web-Scraped RAG Corpus + Wrapped Facts** | **76 → 33 tokens (56.6% savings)** | **0% factual loss (all wrapped facts preserved)** |
+| **Mixed Web-Scraped RAG Corpus + Wrapped Facts** | **76 → 33 tokens (56.6% savings)** | **0% factual loss (Hedges Lost: 0)** |
+
+---
 
 ## Enterprise 3-Layer Hybrid Detection Architecture
 
@@ -109,4 +116,3 @@ curl -X POST http://localhost:8000/v1/clean-data \
 Returns real-time usage telemetry, cache hit ratio, saved tokens, and estimated USD savings per API key.
 
 <img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/00882f79-018a-436a-bc8f-8e1d318a975b" />
-
