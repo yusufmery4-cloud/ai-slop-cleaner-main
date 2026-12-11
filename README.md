@@ -3,7 +3,7 @@
 High-speed, **On-Premise / Self-Hosted** engine designed to purge low-quality, repetitive, and AI-generated filler text (**AI Slop**) from LLM training datasets (Fine-Tuning / Pre-Training) and RAG knowledge bases — with **zero data leaving your server**.
 
 > 🚀 **Need Full Production Accuracy?** While our open-source Lite scripts catch basic surface clichés, the **Self-Hosted Enterprise Docker Engine ($40)** combines **Perplexity (PPL)** + **Goh-Barabási Burstiness** + **ROI Analytics** for zero-leakage production pipelines.  
-> 👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($40) on Gumroad](https://gumroad.com)**
+> 👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($40) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner)**
 
 Includes built-in **ROI & Token Savings Analytics**, **LRU Perplexity Caching**, and **Gumroad License Key Verification**.
 
@@ -40,7 +40,6 @@ While the free **Lite** script catches obvious surface clichés, production RAG 
 | **Production Docker + FastAPI** | ❌ | ✅ Ready for RAG & Fine-Tuning |
 | **License & Access Control** | Open-Source (MIT) | ✅ Gumroad License Key Auth |
 
-👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($40) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner)**
 
 ---<img width="1109" height="610" alt="Screenshot 2026-12-09 201705" src="https://github.com/user-attachments/assets/5709daac-2fbf-4706-ae6c-d7c1e0070a88" />
 <img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/3309b766-6525-4809-a8be-2e04a1bf0678" />
