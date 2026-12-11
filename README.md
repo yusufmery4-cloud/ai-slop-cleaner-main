@@ -2,6 +2,9 @@
 
 High-speed, **On-Premise / Self-Hosted** engine designed to purge low-quality, repetitive, and AI-generated filler text (**AI Slop**) from LLM training datasets (Fine-Tuning / Pre-Training) and RAG knowledge bases — with **zero data leaving your server**.
 
+> 🚀 **Need Full Production Accuracy?** While our open-source Lite scripts catch basic surface clichés, the **Self-Hosted Enterprise Docker Engine ($40)** combines **Perplexity (PPL)** + **Goh-Barabási Burstiness** + **ROI Analytics** for zero-leakage production pipelines.  
+> 👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($40) on Gumroad](https://gumroad.com)**
+
 Includes built-in **ROI & Token Savings Analytics**, **LRU Perplexity Caching**, and **Gumroad License Key Verification**.
 
 ---
@@ -27,7 +30,7 @@ python slop_cleaner_lite.py
 
 While the free **Lite** script catches obvious surface clichés, production RAG pipelines and LLM pre-training datasets require mathematical perplexity and variance scoring to avoid false positives.
 
-| Feature | Open-Source Lite (`slop_cleaner_lite.py`) | Enterprise API ($39 On-Premise) |
+| Feature | Open-Source Lite (`slop_cleaner_lite.py`) | Enterprise API ($40 On-Premise) |
 | :--- | :---: | :---: |
 | **Heuristic & Cliché Filter** | Basic (12 patterns) | Full Multilingual Engine (EN/TR) |
 | **Perplexity (PPL) Scoring** | ❌ | ✅ (`Qwen2.5-7B` / Custom LLM) |
@@ -39,7 +42,9 @@ While the free **Lite** script catches obvious surface clichés, production RAG 
 
 👉 **[Get the Full Self-Hosted Enterprise Docker Engine ($40) on Gumroad](https://coreraglabs.gumroad.com/l/ai-slop-cleaner)**
 
----
+---<img width="1109" height="610" alt="Screenshot 2026-12-09 201705" src="https://github.com/user-attachments/assets/5709daac-2fbf-4706-ae6c-d7c1e0070a88" />
+<img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/3309b766-6525-4809-a8be-2e04a1bf0678" />
+
 
 ### Optional Module: Cliché Wrapper Trimmer with Hedge Guard (`wrapper_trimmer.py`)
 Want to keep factual sentences intact while only stripping boilerplate AI introductions (e.g., *"It is important to note that the API limit is 100 requests"* → *"The API limit is 100 requests"*)—while automatically protecting epistemic hedges (`may`, `might`, `likely`, `reportedly`, `in some cases`)? Run `wrapper_trimmer.py` first, then pass the output to `slop_cleaner_lite.py`:
@@ -115,4 +120,3 @@ curl -X POST http://localhost:8000/v1/clean-data \
 ### `GET /v1/usage`
 Returns real-time usage telemetry, cache hit ratio, saved tokens, and estimated USD savings per API key.
 
-<img width="1919" height="813" alt="Screenshot 2026-12-03 204431" src="https://github.com/user-attachments/assets/00882f79-018a-436a-bc8f-8e1d318a975b" />
